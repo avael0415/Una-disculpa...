@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perdón, mi Karla 💙</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #141E30, #243B55);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* Fondo animado con estrellas */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("https://www.transparenttextures.com/patterns/stardust.png");
+      opacity: 0.4;
+      animation: stars 60s linear infinite;
+    }
+
+    @keyframes stars {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 5000px; }
+    }
+
+    .container {
+      width: 85%;
+      max-width: 750px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 25px;
+      padding: 50px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.6);
+      position: relative;
+      z-index: 2;
+    }
+
+    .page {
+      display: none;
+      opacity: 0;
+      transform: translateX(60px);
+      transition: all 0.8s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    h1 {
+      font-size: 2.4em;
+      margin-bottom: 20px;
+      color: #ffd1dc;
+    }
+
+    p {
+      font-size: 1.25em;
+      line-height: 1.8;
+    }
+
+    .heart {
+      font-size: 65px;
+      animation: beat 1s infinite;
+      margin-top: 15px;
+    }
+
+    .controls {
+      margin-top: 30px;
+    }
+
+    button {
+      background: #ffb6c1;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 15px;
+      font-size: 1.1em;
+      cursor: pointer;
+      color: #333;
+      margin: 0 10px;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ff8fab;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* Corazones flotando */
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      color: #ffb6c1;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page active" id="page1">
+      <h1>Perdóname, mi amor... </h1>
+      <p>
+        Karla, sé que hoy discutimos y eso me duele más de lo que puedo expresar.  
+        No quiero que te vayas a dormir sintiéndote triste por mi culpa.  
+        Lo último que deseo en este mundo es herir a la persona más importante de mi vida: <b>a ti</b>.  
+      </p>
+    </div>
+
+    <div class="page" id="page2">
+      <h1>Eres mi todo ❤️</h1>
+      <p>
+        Tú eres la luz que ilumina mis días, la calma en medio de mis tormentas  
+        y la razón por la que sonrío incluso cuando las cosas se ponen difíciles.  
+        <br><br>
+        No hay enojo ni discusión que pueda borrar lo que siento por ti.  
+        Mi amor por ti es inmenso, limpio y sincero.  
+      </p>
+    </div>
+
+    <div class="page" id="page3">
+      <h1>Te lo prometo...</h1>
+      <p>
+        Prometo cuidar de tu corazón con todo lo que soy.  
+        Prometo escucharte mejor, comprenderte más y nunca dejar  
+        que un mal momento opaque lo maravilloso que es nuestro amor.  
+        <br><br>
+        Eres mi persona, Karla, y lo único que quiero es construir contigo algo eterno.  
+      </p>
+    </div>
+
+    <div class="page" id="page4">
+      <h1>Siempre tú...</h1>
+      <p>
+        Karla, quiero pedirte perdón de la manera más sincera.  
+        Sé que a veces no encuentro las palabras correctas, pero créeme que mi corazón late solo por ti.  
+        Lamento si te hice sentir mal, lamento si mis palabras te hirieron… porque jamás ha sido mi intención.  
+        <br><br>
+        Te amo con una fuerza que me asusta, con una ternura que me desarma  
+        y con una certeza que me hace querer caminar contigo toda la vida.  
+        Eres lo más hermoso que me ha pasado, y no quiero un futuro en el que no estés.  
+        <br><br>
+        Quiero abrazarte, besarte la frente y recordarte cada día que eres suficiente,  
+        que eres increíble, que eres mi orgullo, mi sueño, mi todo.  
+        <br><br>
+        Perdóname, amor… y déjame seguir demostrando que mi lugar favorito siempre será a tu lado.  
+      </p>
+      <div class="heart">💙</div>
+      <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevPage()">⬅️ Anterior</button>
+      <button onclick="nextPage()">Siguiente ➡️</button>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 4;
+    const music = document.getElementById("bg-music");
+
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach((p, index) => {
+        p.classList.remove('active');
+        if (index === page - 1) {
+          p.classList.add('active');
+        }
+      });
+
+      if (page === totalPages) {
+        music.play();
+        lanzarCorazones();
+      } else {
+        music.pause();
+        music.currentTime = 0;
+      }
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages) {
+        currentPage++;
+        showPage(currentPage);
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        showPage(currentPage);
+      }
+    }
+
+    function lanzarCorazones() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 8000);
+      }, 700);
+    }
+  </script>
+</body>
+</html>
